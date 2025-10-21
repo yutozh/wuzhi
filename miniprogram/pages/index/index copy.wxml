@@ -1,0 +1,223 @@
+<!--主页面-->
+<view class="container">
+  <!-- 统计信息 -->
+  <view class="stats-section">
+    <view class="stat-item"  bindtap="toggleAssociatedCount">
+      <view wx:if="{{showAssociatedCount}}">
+        <text class="stat-number">{{totalCountWithAssociated}}</text>
+        <text class="stat-label">物品总数(含关联物品)</text>
+      </view>
+      
+      <view wx:else>
+        <text class="stat-number">{{totalCount}}</text>
+        <text class="stat-label">物品总数</text>
+      </view>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">¥{{totalValue}}</text>
+      <text class="stat-label">总价值</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮区域 -->
+  <view class="action-section">
+    <button class="filter-btn" bindtap="showFilter">
+      <text class="icon">🔍</text>
+      <text>筛选</text>
+    </button>
+    <button class="add-btn" bindtap="addItem">
+      <text class="icon">➕</text>
+      <text>添加物品</text>
+    </button>
+  </view>
+
+  <!-- 物品列表 -->
+  <view class="items-section">
+    <view wx:if="{{items.length === 0}}" class="empty-state">
+      <text class="empty-text">暂无物品，点击添加按钮开始记录吧！</text>
+    </view>
+    
+    <view wx:else class="items-list">
+      <view 
+        wx:for="{{}}" 
+        wx:key="id" 
+        class="item-card" 
+        bindtap="showItemDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="item-icon">{{item.icon || '📦'}}</view>
+        <view class="item-info">
+          <view class="item-name">{{item.name}}</view>
+          <view class="item-meta">
+            <text class="item-date">{{item.purchaseDate.split('T')[0]}}</text>
+            <text class="item-price">¥{{item.purchasePrice}}</text>
+          </view>
+        </view>
+        <view 
+          class="item-category" 
+          style="background-color: {{item.categoryColor || '#6D6D70'}}"
+        >
+          {{item.category}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 筛选弹窗 -->
+<view class="modal-overlay" wx:if="{{showFilterModal}}" bindtap="hideFilter">
+  <view class="filter-modal" catchtap="preventClose">
+    <view class="modal-header">
+      <text class="modal-title">筛选条件</text>
+      <text class="modal-close" bindtap="hideFilter">✕</text>
+    </view>
+    
+    <view class="filter-content">
+      <!-- 分类筛选 -->
+      <view class="filter-group">
+        <text class="filter-label">分类</text>
+        <checkbox-group bindchange="onCategoryChange">
+          <view class="checkbox-list">
+            <label wx:for="{{categories}}" wx:key="*this" class="checkbox-item">
+              <checkbox value="{{item}}" />
+              <text>{{item}}</text>
+            </label>
+          </view>
+        </checkbox-group>
+      </view>
+
+      <!-- 实体属性筛选 -->
+      <view class="filter-group">
+        <text class="filter-label">实体属性</text>
+        <checkbox-group bindchange="onEntityTypeChange">
+          <view class="checkbox-list">
+            <label wx:for="{{entityTypes}}" wx:key="value" class="checkbox-item">
+              <checkbox value="{{index}}" />
+              <text>{{item.label}}</text>
+            </label>
+          </view>
+        </checkbox-group>
+      </view>
+
+      <!-- 时间筛选 -->
+      <view class="filter-group">
+        <text class="filter-label">购入时间</text>
+        <radio-group bindchange="onTimeOptionChange">
+          <view class="radio-list">
+            <label wx:for="{{timeOptions}}" wx:key="days" class="radio-item">
+              <radio value="{{index}}" />
+              <text>{{item.label}}</text>
+            </label>
+            <label class="radio-item">
+              <radio value="-1" />
+              <text>自定义日期范围</text>
+            </label>
+          </view>
+        </radio-group>
+        
+        <!-- 自定义日期范围 -->
+        <view wx:if="{{customDateRange}}" class="date-range">
+          <view class="date-picker">
+            <text>开始日期:</text>
+            <picker mode="date" value="{{filterDateStart}}" bindchange="onStartDateChange">
+              <text class="date-text">{{filterDateStart || '选择日期'}}</text>
+            </picker>
+          </view>
+          <view class="date-picker">
+            <text>结束日期:</text>
+            <picker mode="date" value="{{filterDateEnd}}" bindchange="onEndDateChange">
+              <text class="date-text">{{filterDateEnd || '选择日期'}}</text>
+            </picker>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="modal-actions">
+      <button class="cancel-btn" bindtap="clearFilter">清除</button>
+      <button class="confirm-btn" bindtap="applyFilter">应用</button>
+    </view>
+  </view>
+</view>
+
+<!-- 物品详情弹窗 -->
+<view class="modal-overlay" wx:if="{{showDetailModal}}" bindtap="hideItemDetail">
+  <view class="detail-modal" catchtap="preventClose">
+    <view class="modal-header">
+      <text class="modal-title">物品详情</text>
+      <text class="modal-close" bindtap="hideItemDetail">✕</text>
+    </view>
+    
+    <view class="detail-content" wx:if="{{currentItem}}">
+      <!-- 主物品信息 -->
+      <view class="detail-section">
+        <view class="detail-header">
+          <view class="detail-icon">{{currentItem.icon || '📦'}}</view>
+          <view class="detail-basic">
+            <text class="detail-name">{{currentItem.name}}</text>
+            <text class="detail-category" style="color: {{currentItem.categoryColor}}">{{currentItem.category}}</text>
+          </view>
+          <button class="edit-btn" bindtap="editItem" data-id="{{currentItem.id}}" data-associated="{{false}}">
+            编辑
+          </button>
+        </view>
+        
+        <view class="detail-info">
+          <view class="info-row">
+            <text class="info-label">购入价格:</text>
+            <text class="info-value">¥{{currentItem.purchasePrice}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">购入日期:</text>
+            <text class="info-value">{{currentItem.purchaseDate.split('T')[0]}}</text>
+          </view>
+          <view class="info-row" wx:if="{{currentItem.retireDate}}">
+            <text class="info-label">退役日期:</text>
+            <text class="info-value">{{currentItem.retireDate.split('T')[0]}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">均价计算:</text>
+            <text class="info-value">{{currentItem.averagePriceCalculationMethod === 'BY_DAY' ? '按日' : '按使用次数'}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">实体属性:</text>
+            <text class="info-value">{{currentItem.entityType === 'PHYSICAL' ? '实物' : currentItem.entityType === 'VIRTUAL' ? '虚拟产品' : '服务'}}</text>
+          </view>
+          <view class="info-row" wx:if="{{currentItem.remarks}}">
+            <text class="info-label">备注:</text>
+            <text class="info-value">{{currentItem.remarks}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 关联物品 -->
+      <view class="associated-section" wx:if="{{currentItem.associatedItems.length > 0}}">
+        <text class="section-title">关联物品</text>
+        <view class="associated-list">
+          <view 
+            wx:for="{{currentItem.associatedItems}}" 
+            wx:key="id" 
+            class="associated-item"
+          >
+            <view class="associated-info">
+              <text class="associated-icon">{{item.icon || '📦'}}</text>
+              <view class="associated-details">
+                <text class="associated-name">{{item.name}}</text>
+                <text class="associated-price">¥{{item.purchasePrice}}</text>
+              </view>
+            </view>
+            <button 
+              class="edit-btn small" 
+              bindtap="editItem" 
+              data-id="{{item.id}}" 
+              data-parent-id="{{currentItem.id}}"
+              data-associated="{{true}}"
+            >
+              编辑
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

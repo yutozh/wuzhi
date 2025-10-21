@@ -1,0 +1,103 @@
+<view class="min-h-screen bg-gray-50 pt-4 pb-4 px-4">
+  <view class="bg-white rounded-2xl p-6 mb-4 shadow-sm">
+    <view class="flex items-center justify-between mb-6">
+      <view class="flex items-center flex-1">
+        <view class="w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center mr-4 overflow-hidden">
+          <image
+            src="{{item.icon}}"
+            alt="{{item.name}}"
+            class="w-full h-full object-cover object-top"
+            mode="aspectFill"
+          />
+        </view>
+        <view class="flex-1">
+          <text class="text-xl font-bold text-gray-900 mb-1">{{item.name}}</text>
+          <view class="text-gray-500 mb-2">{{item.brand}}</view>
+          <view class="flex items-center gap-2">
+            <view class="px-2 py-1 rounded-lg text-xs font-medium bg-gray-100 text-gray-600">
+              {{item.category}}
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="text-right">
+        <view class="text-2xl font-bold text-gray-900 mb-1">¥{{item.purchasePriceDisplay}}</view>
+        <view class="text-gray-500">x{{item.quantity}}</view>
+      </view>
+    </view>
+
+    <!-- 详细信息 -->
+    <view class="space-y-4">
+      <view class="border-t pt-4">
+        <text class="font-medium text-gray-900 mb-3">详细信息</text>
+        <view class="space-y-2">
+          <view class="flex justify-between">
+            <text class="text-gray-500">购入时间</text>
+            <text class="text-gray-900">{{item.purchaseDate}}</text>
+          </view>
+          <view class="flex justify-between">
+            <text class="text-gray-500">购入价格</text>
+            <text class="text-gray-900">¥{{item.purchasePriceDisplay}}</text>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{item.remarks}}" class="border-t pt-4">
+        <text class="font-medium text-gray-900 mb-2">描述</text>
+        <text class="text-gray-600 text-sm leading-relaxed">{{item.remarks}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 关联物品 -->
+  <view class="bg-white rounded-2xl p-6 shadow-sm" wx:if="{{!item.parentId}}">
+    <text class="font-medium text-gray-900 mb-4">关联物品</text>
+    <view wx:if="{{item.associatedItems.length === 0}}" class="empty-state">
+      <text class="empty-text">暂无关联物品，可添加</text>
+    </view>
+    <view wx:else class="space-y-3">
+      <view
+        wx:for="{{item.associatedItems}}"
+        wx:key="*this"
+        wx:for-item="ita"
+        bindtap="viewAssociatedItem"
+        data-item="{{ita}}"
+        data-parent-id="{{item.id}}"
+        data-associated="{{true}}"
+        class="flex items-center justify-between p-3 bg-gray-50 rounded-xl cursor-pointer"
+      >
+        <view class="flex items-center flex-1">
+          <view class="w-10 h-10 bg-white rounded-lg flex items-center justify-center mr-3 overflow-hidden">
+            <image
+              src="{{ita.icon}}"
+              alt="{{ita.name}}"
+              class="w-full h-full object-cover object-top"
+              mode="aspectFill"
+            />
+          </view>
+          <view class="flex-1">
+            <view class="font-medium text-gray-900 text-sm">{{ita.name}}</view>
+            <view class="text-xs text-gray-500">{{ita.brand}}</view>
+          </view>
+        </view>
+        <view class="text-right">
+          <view class="font-medium text-gray-900 text-sm">¥{{ita.purchasePriceDisplay}}</view>
+        </view>
+      </view>
+    </view>
+    <view>
+      <button class="add-associated-btn" bindtap="addAssociatedItem">
+        添加关联物品
+      </button>
+    </view>
+  </view>
+
+  <!-- 编辑按钮 -->
+  <view class="fixed bottom-20 right-4">
+    <view
+      bindtap="editItem"
+      class="w-14 h-14 bg-blue-500 rounded-full flex items-center justify-center shadow-lg cursor-pointer"
+    >
+      <text class="text-white text-xl">✏️</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,77 @@
+<!--pages/mine/mine.wxml-->
+<view class="container">
+  <!-- 统计信息 -->
+  <view class="stats-section">
+    <view class="stats-card">
+      <view class="stats-item">
+        <text class="stats-number">{{totalItems}}</text>
+        <text class="stats-label">物品总数</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-number">¥{{totalValue}}</text>
+        <text class="stats-label">总价值</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-number">{{categoryCount}}</text>
+        <text class="stats-label">分类数量</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类统计 -->
+  <view class="category-stats-section">
+    <view class="section-title">分类统计</view>
+    <view class="category-stats-list">
+      <view 
+        wx:for="{{categoryStats}}" 
+        wx:key="category"
+        class="category-stats-item"
+      >
+        <view class="category-info">
+          <text class="category-name">{{item.category}}</text>
+          <text class="category-count">{{item.count}}件</text>
+        </view>
+        <view class="category-value">
+          <text class="category-price">¥{{item.total_value}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="section-title">功能菜单</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="onExportData">
+        <view class="menu-icon export-icon"></view>
+        <text class="menu-text">导出数据</text>
+        <view class="menu-arrow"></view>
+      </view>
+      <view class="menu-item" bindtap="onImportData">
+        <view class="menu-icon import-icon"></view>
+        <text class="menu-text">导入数据</text>
+        <view class="menu-arrow"></view>
+      </view>
+      <view class="menu-item" bindtap="onBackupData">
+        <view class="menu-icon backup-icon"></view>
+        <text class="menu-text">备份数据</text>
+        <view class="menu-arrow"></view>
+      </view>
+      <view class="menu-item" bindtap="onClearData">
+        <view class="menu-icon clear-icon"></view>
+        <text class="menu-text">清除数据</text>
+        <view class="menu-arrow"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 关于信息 -->
+  <view class="about-section">
+    <view class="section-title">关于</view>
+    <view class="about-content">
+      <text class="about-text">个人物品管理助手</text>
+      <text class="about-version">版本 1.0.0</text>
+      <text class="about-desc">帮助您轻松管理个人物品，记录购买信息，掌握资产情况。</text>
+    </view>
+  </view>
+</view>

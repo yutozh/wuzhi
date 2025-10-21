@@ -1,0 +1,40 @@
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* 自定义按钮圆角 */
+.rounded-btn-custom {
+  border-radius: 12px;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* 确保输入框获得焦点时的样式 */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+/* 条件状态样式 */
+.condition-new {
+  @apply bg-green-100 text-green-600;
+}
+
+.condition-good {
+  @apply bg-blue-100 text-blue-600;
+}
+
+.condition-fair {
+  @apply bg-gray-100 text-gray-600;
+}

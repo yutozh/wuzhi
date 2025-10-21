@@ -1,0 +1,439 @@
+/* 主容器 */
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 统计信息区域 */
+.stats-section {
+  display: flex;
+  background: white;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+  border-right: 1rpx solid #eee;
+}
+
+.stat-item:last-child {
+  border-right: none;
+}
+
+.stat-number {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #007aff;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 操作按钮区域 */
+.action-section {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.filter-btn,
+.add-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  border: none;
+  gap: 10rpx;
+}
+
+.filter-btn {
+  background: white;
+  color: #333;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.add-btn {
+  background: #007aff;
+  color: white;
+}
+
+.icon {
+  font-size: 32rpx;
+}
+
+/* 物品列表区域 */
+.items-section {
+  background: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.empty-state {
+  padding: 80rpx 20rpx;
+  text-align: center;
+}
+
+.empty-text {
+  color: #999;
+  font-size: 28rpx;
+}
+
+.items-list {
+  padding: 20rpx 0;
+}
+
+.item-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  transition: background-color 0.2s;
+}
+
+.item-card:last-child {
+  border-bottom: none;
+}
+
+.item-card:active {
+  background-color: #f8f8f8;
+}
+
+.item-icon {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  margin-right: 24rpx;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.item-meta {
+  display: flex;
+  gap: 20rpx;
+}
+
+.item-date,
+.item-price {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.item-category {
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  color: white;
+  font-size: 22rpx;
+  white-space: nowrap;
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+
+.filter-modal,
+.detail-modal {
+  background: white;
+  border-radius: 20rpx;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 36rpx;
+  color: #999;
+  padding: 10rpx;
+}
+
+/* 筛选弹窗内容 */
+.filter-content {
+  padding: 32rpx;
+}
+
+.filter-group {
+  margin-bottom: 40rpx;
+}
+
+.filter-group:last-child {
+  margin-bottom: 0;
+}
+
+.filter-label {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.checkbox-list,
+.radio-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.checkbox-item,
+.radio-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 20rpx;
+  background: #f8f8f8;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  gap: 10rpx;
+}
+
+.date-range {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.date-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+}
+
+.date-text {
+  color: #007aff;
+  padding: 8rpx 16rpx;
+  background: white;
+  border-radius: 8rpx;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 32rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.cancel-btn,
+.confirm-btn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.cancel-btn {
+  background: #f8f8f8;
+  color: #666;
+}
+
+.confirm-btn {
+  background: #007aff;
+  color: white;
+}
+
+/* 详情弹窗内容 */
+.detail-content {
+  padding: 32rpx;
+}
+
+.detail-section {
+  margin-bottom: 40rpx;
+}
+
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 24rpx;
+}
+
+.detail-icon {
+  width: 100rpx;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50rpx;
+  background: #f5f5f5;
+  border-radius: 16rpx;
+  margin-right: 24rpx;
+}
+
+.detail-basic {
+  flex: 1;
+}
+
+.detail-name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.detail-category {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.edit-btn {
+  padding: 12rpx 24rpx;
+  background: #007aff;
+  color: white;
+  border: none;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+}
+
+.edit-btn.small {
+  padding: 8rpx 16rpx;
+  font-size: 22rpx;
+}
+
+.detail-info {
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.associated-section {
+  margin-top: 40rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.associated-list {
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.associated-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.associated-item:last-child {
+  border-bottom: none;
+}
+
+.associated-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.associated-icon {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  background: white;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+}
+
+.associated-details {
+  flex: 1;
+}
+
+.associated-name {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.associated-price {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+}

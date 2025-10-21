@@ -1,0 +1,258 @@
+<!--pages/edit/edit.wxml-->
+<!--编辑页面-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">{{title}}</text>
+  </view>
+
+  <!-- 表单内容 -->
+  <view class="form-content">
+    <!-- 基本信息 -->
+    <view class="form-section">
+      <text class="section-title">基本信息</text>
+      
+      <!-- 物品名称 -->
+      <view class="form-item">
+        <text class="form-label">物品名称 *</text>
+        <input 
+          class="form-input" 
+          value="{{formData.name}}" 
+          placeholder="请输入物品名称"
+          bindinput="onNameInput"
+        />
+      </view>
+
+      <!-- 分类选择 -->
+      <view class="form-item">
+        <text class="form-label">分类 *</text>
+        <view class="category-row">
+          <picker 
+            class="form-picker" 
+            mode="selector" 
+            range="{{categories}}"
+            value="{{selectedCategoryIndex}}"
+            bindchange="onCategoryChange"
+          >
+            <text class="picker-text">{{formData.category || '请选择分类'}}</text>
+          </picker>
+          <button class="add-category-btn" bindtap="showAddCategoryModal">
+            添加分类
+          </button>
+        </view>
+      </view>
+
+      <!-- 图标 -->
+      <view class="form-item">
+        <text class="form-label">图标</text>
+        <input 
+          class="form-input" 
+          value="{{formData.icon}}" 
+          placeholder="输入emoji或文字图标"
+          bindinput="onIconInput"
+        />
+      </view>
+
+      <!-- 图片 -->
+      <view class="form-item">
+        <text class="form-label">图片</text>
+        <view class="images-container">
+          <view 
+            wx:for="{{formData.images}}" 
+            wx:key="*this" 
+            class="image-item"
+            bindtap="previewImage"
+            data-url="{{item}}"
+          >
+            <image class="item-image" src="{{item}}" mode="aspectFill" />
+            <view 
+              class="image-delete" 
+              catchtap="removeImage"
+              data-index="{{index}}"
+            >
+              ✕
+            </view>
+          </view>
+          <view 
+            wx:if="{{formData.images.length < 9}}" 
+            class="add-image-btn" 
+            bindtap="addImage"
+          >
+            <text class="add-icon">📷</text>
+            <text class="add-text">添加图片</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 购入信息 -->
+    <view class="form-section">
+      <text class="section-title">购入信息</text>
+      
+      <!-- 购入价格 -->
+      <view class="form-item">
+        <text class="form-label">购入价格 *</text>
+        <input 
+          class="form-input" 
+          type="digit"
+          value="{{formData.purchasePrice}}" 
+          placeholder="0.00"
+          bindinput="onPurchasePriceInput"
+        />
+        <text class="input-unit">元</text>
+      </view>
+
+      <!-- 购入日期 -->
+      <view class="form-item">
+        <text class="form-label">购入日期 *</text>
+        <picker 
+          class="form-picker" 
+          mode="date" 
+          value="{{formData.purchaseDate}}"
+          bindchange="onPurchaseDateChange"
+        >
+          <text class="picker-text">{{formData.purchaseDate || '请选择日期'}}</text>
+        </picker>
+      </view>
+
+      <!-- 退役日期 -->
+      <view class="form-item">
+        <text class="form-label">退役日期</text>
+        <picker 
+          class="form-picker" 
+          mode="date" 
+          value="{{formData.retireDate}}"
+          bindchange="onRetireDateChange"
+        >
+          <text class="picker-text">{{formData.retireDate || '选择退役日期（可选）'}}</text>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 属性设置 -->
+    <view class="form-section">
+      <text class="section-title">属性设置</text>
+      
+      <!-- 均价计算方式 -->
+      <view class="form-item">
+        <text class="form-label">均价计算方式</text>
+        <picker 
+          class="form-picker" 
+          mode="selector" 
+          range="{{calculationMethods}}"
+          range-key="label"
+          value="{{selectedCalculationMethodIndex}}"
+          bindchange="onCalculationMethodChange"
+        >
+          <text class="picker-text">{{selectedCalculationMethodLabel}}</text>
+        </picker>
+      </view>
+
+      <!-- 实体属性 -->
+      <view class="form-item">
+        <text class="form-label">实体属性</text>
+        <picker 
+          class="form-picker" 
+          mode="selector" 
+          range="{{entityTypes}}"
+          range-key="label"
+          value="{{selectedEntityTypeIndex}}"
+          bindchange="onEntityTypeChange"
+        >
+          <text class="picker-text">{{selectedEntityTypeLabel}}</text>
+        </picker>
+      </view>
+
+      <!-- 备注 -->
+      <view class="form-item">
+        <text class="form-label">备注</text>
+        <textarea 
+          class="form-textarea" 
+          value="{{formData.remarks}}" 
+          placeholder="输入备注信息（可选）"
+          bindinput="onRemarksInput"
+          maxlength="200"
+        />
+      </view>
+    </view>
+
+    <!-- 关联物品（仅主物品编辑时显示） -->
+    <view class="form-section" wx:if="{{pageType === 'edit' && !parentId}}">
+      <view class="section-header">
+        <text class="section-title">关联物品</text>
+        <button class="add-associated-btn" bindtap="addAssociatedItem">
+          添加关联物品
+        </button>
+      </view>
+      
+      <view wx:if="{{associatedItems.length === 0}}" class="empty-associated">
+        <text class="empty-text">暂无关联物品</text>
+      </view>
+      
+      <view wx:else class="associated-list">
+        <view 
+          wx:for="{{associatedItems}}" 
+          wx:key="id" 
+          class="associated-item-card"
+        >
+          <view class="associated-info">
+            <text class="associated-icon">{{item.icon || '📦'}}</text>
+            <view class="associated-details">
+              <text class="associated-name">{{item.name}}</text>
+              <text class="associated-category">{{item.category}}</text>
+              <text class="associated-price">¥{{item.purchasePrice}}</text>
+            </view>
+          </view>
+          <view class="associated-actions">
+            <button 
+              class="action-btn edit" 
+              bindtap="editAssociatedItem"
+              data-id="{{item.id}}"
+            >
+              编辑
+            </button>
+            <button 
+              class="action-btn delete" 
+              bindtap="deleteAssociatedItem"
+              data-id="{{item.id}}"
+            >
+              删除
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-section">
+    <button class="save-btn" bindtap="saveItem">
+      保存
+    </button>
+  </view>
+</view>
+
+<!-- 添加分类弹窗 -->
+<view class="modal-overlay" wx:if="{{showAddCategory}}" bindtap="hideAddCategoryModal">
+  <view class="category-modal" catchtap="preventClose">
+    <view class="modal-header">
+      <text class="modal-title">添加新分类</text>
+      <text class="modal-close" bindtap="hideAddCategoryModal">✕</text>
+    </view>
+    
+    <view class="modal-content">
+      <input 
+        class="category-input" 
+        value="{{newCategoryName}}" 
+        placeholder="请输入分类名称"
+        bindinput="onNewCategoryInput"
+        maxlength="10"
+      />
+    </view>
+
+    <view class="modal-actions">
+      <button class="cancel-btn" bindtap="hideAddCategoryModal">取消</button>
+      <button class="confirm-btn" bindtap="addNewCategory">添加</button>
+    </view>
+  </view>
+</view>
